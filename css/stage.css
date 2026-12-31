@@ -1,7 +1,28 @@
+@font-face {
+    font-family: "Silkscreen";
+    src: url(../fonts/Silkscreen-Regular.woff2) format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Work Sans";
+    src: url(../fonts/WorkSans-Regular.woff2) format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Work Sans";
+    src: url(../fonts/WorkSans-Bold.woff2) format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
 html, body {
     margin: 0;
     height: 100%;
-    font-family: system-ui, -apple-system, sans-serif;
+    font-family: "Work Sans", system-ui, sans-serif;
     color: #bdddfc;
     overflow: hidden;
 }
@@ -32,14 +53,14 @@ html, body {
 
 .left-panel h2 {
     margin: 0 0 4px;
-    font-size: 18px;
-    letter-spacing: 0.02em;
+    font: 400 24px/1.15 "Silkscreen", monospace;
+    letter-spacing: -0.03em;
 }
 
 .left-panel .sub {
     margin: 0 0 18px;
-    font-size: 12.5px;
-    color: #76878d;
+    font-size: 13px;
+    color: #d5e0ea;
 }
 
 .thumb-grid {
@@ -81,8 +102,8 @@ html, body {
     right: 0;
     bottom: 0;
     padding: 8px 8px 7px;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 700;
     text-align: center;
     background: linear-gradient(to top, rgba(77, 72, 63, 0.85), rgba(0,0,0,0));
     letter-spacing: 0.01em;
@@ -191,15 +212,15 @@ model-viewer.visible {
 
 .info-card h3 {
     margin: 0 0 8px;
-    font-size: 21px;
-    letter-spacing: 0.01em;
+    font: 400 24px/1.15 "Silkscreen", monospace;
+    letter-spacing: -0.03em;
 }
 
 .info-card p {
     margin: 0;
     font-size: 14px;
     line-height: 1.5;
-    color: #bdddfc;
+    color: #d5e0ea;
     white-space: pre-line;
 }
 
@@ -214,51 +235,49 @@ model-viewer.visible {
     margin-top: 18px;
 }
 
+/* Same look as the buttons on the home page */
 .card-btn {
+    --notch: 4px;
     flex: 1;
     max-width: 160px;
-    padding: 10px 18px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    color: #bdddfc;
-    border: 1px solid transparent;
-    border-radius: 8px;
+    padding: 9px 18px;
+    border: 0;
+    clip-path: polygon(
+        0 var(--notch), var(--notch) var(--notch), var(--notch) 0,
+        calc(100% - var(--notch)) 0, calc(100% - var(--notch)) var(--notch), 100% var(--notch),
+        100% calc(100% - var(--notch)), calc(100% - var(--notch)) calc(100% - var(--notch)), calc(100% - var(--notch)) 100%,
+        var(--notch) 100%, var(--notch) calc(100% - var(--notch)), 0 calc(100% - var(--notch))
+    );
+    font: 700 15px/1.25 "Work Sans", system-ui, sans-serif;
     cursor: pointer;
-    background-clip: padding-box;
-    transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
-.card-btn:hover {
-    transform: translateY(-1px);
+.btn-green,
+.btn-back {
+    background: #384959;
+    color: #bdddfc;
 }
 
-.card-btn:active {
-    transform: translateY(0);
-}
-
-.btn-green {
-    background-color: rgba(46, 204, 113, 0.35);
-}
-
-.btn-green:hover {
-    background-color: rgba(46, 204, 113, 0.5);
+.btn-green:hover,
+.btn-back:hover {
+    background: #465a6d;
+    color: #fff;
 }
 
 .btn-red {
-    background-color: rgba(231, 76, 60, 0.35);
+    background: #bdddfc;
+    color: #212a33;
 }
 
 .btn-red:hover {
-    background-color: rgba(231, 76, 60, 0.5);
+    background: #fff;
 }
 
-.btn-back {
-    background-color: rgba(255, 255, 255, 0.15);
-    max-width: 140px;
+.card-btn:focus-visible {
+    outline: 3px solid #6afefa;
+    outline-offset: -5px;
 }
 
-.btn-back:hover {
-    background-color: rgba(255, 255, 255, 0.28);
-}   
+.btn-red:focus-visible {
+    outline-color: #212a33;
+}

@@ -13,7 +13,7 @@ const projects = [
     longInfo: "Aqua.",
     img: "ProjectImg/Blender/Aqua.png",
     model: "BModels/Aqua.glb",
-    youtubeUrl: "https://www.youtube.com/watch?v=REPLACE_ME_2"
+    youtubeUrl: "https://youtu.be/BjgXysMDejo"
 },
 {
     title: "Yellow Deltarune",
@@ -21,7 +21,7 @@ const projects = [
     longInfo: "Yellow Deltarune.",
     img: "ProjectImg/Blender/Yellow.jpg",
     model: "BModels/Yellow.glb",
-    youtubeUrl: "https://www.youtube.com/watch?v=REPLACE_ME_3"
+    youtubeUrl: "https://youtu.be/1YWe7eWd0r4"
 }
 ];
 

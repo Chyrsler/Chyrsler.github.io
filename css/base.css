@@ -1,0 +1,131 @@
+/* Shared by both pages: fonts, colours, buttons and links. */
+
+@font-face {
+    font-family: "Silkscreen";
+    src: url(../fonts/Silkscreen-Regular.woff2) format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Work Sans";
+    src: url(../fonts/WorkSans-Regular.woff2) format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Work Sans";
+    src: url(../fonts/WorkSans-Bold.woff2) format("woff2");
+    font-weight: 700;
+    font-display: swap;
+}
+
+:root {
+    --slate: #384959;      /* page background */
+    --deep: #212a33;       /* cards and panels */
+    --sky: #bdddfc;        /* headings and links */
+    --mist: #d5e0ea;       /* body text */
+    --aqua: #6afefa;       /* the dancer's robe: focus and selected states */
+    --scarlet: #c90226;    /* the dancer's scarf: the music button */
+
+    --heading: "Silkscreen", "Courier New", monospace;   /* sharpest at multiples of 8px */
+    --body: "Work Sans", system-ui, sans-serif;
+
+    /* Stepped "pixel" corners. Change --notch to make them bigger or smaller. */
+    --notch: 6px;
+    --pixel-corners: polygon(
+        0 var(--notch), var(--notch) var(--notch), var(--notch) 0,
+        calc(100% - var(--notch)) 0, calc(100% - var(--notch)) var(--notch), 100% var(--notch),
+        100% calc(100% - var(--notch)), calc(100% - var(--notch)) calc(100% - var(--notch)), calc(100% - var(--notch)) 100%,
+        var(--notch) 100%, var(--notch) calc(100% - var(--notch)), 0 calc(100% - var(--notch))
+    );
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--slate);
+    color: var(--mist);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    margin: 0;
+    color: var(--sky);
+    font-family: var(--heading);
+    font-weight: 400;
+    line-height: 1.15;
+    text-wrap: balance;
+}
+
+p {
+    margin: 0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: var(--sky);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    color: #fff;
+}
+
+:focus-visible {
+    outline: 3px solid var(--aqua);
+    outline-offset: 3px;
+}
+
+.button {
+    --notch: 4px;
+    display: inline-block;
+    padding: 12px 22px;
+    border: 0;
+    background: var(--sky);
+    clip-path: var(--pixel-corners);
+    color: var(--deep);
+    font: 700 16px/1.25 var(--body);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background: #fff;
+    color: var(--deep);
+}
+
+.button.quiet {
+    background: var(--deep);
+    color: var(--sky);
+}
+
+.button.quiet:hover {
+    background: #2c3843;
+    color: #fff;
+}
+
+/* The corners are cut with clip-path, so the focus ring has to sit inside. */
+.button:focus-visible {
+    outline-offset: -6px;
+    outline-color: var(--deep);
+}
+
+.button.quiet:focus-visible {
+    outline-color: var(--aqua);
+}
+
+[hidden] {
+    display: none !important;
+}

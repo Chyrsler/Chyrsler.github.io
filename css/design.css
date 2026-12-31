@@ -1,197 +1,407 @@
-/*Page 1*/
+/* Home page */
 
-body{
-    overflow-x: hidden;
+html {
+    scroll-behavior: smooth;
 }
-.body2 {
+
+.wrap {
+    width: min(1120px, 100% - 40px);
+    margin-inline: auto;
+}
+
+/* ---------- Top bar ---------- */
+
+.site-header {
     display: flex;
-    font-family: sans-serif;
-    flex-direction: column;
-    align-items: stretch;   
-    margin: 0;
-    background-color: #384959;
-    gap: 0px;
-
-    position: absolute;
-    top: 20px;
-    left: 100px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding-block: 22px;
 }
 
-.body2 p{
-    color: #bdddfc;
-    font-size: 30px;
+.site-name {
+    color: var(--sky);
+    font: 400 24px/1 var(--heading);
+    text-decoration: none;
 }
 
-.body2 h3{
-    color: #bdddfc;
+.site-header nav {
+    display: flex;
+    gap: 26px;
 }
 
-.lang-list {
+.site-header nav a {
+    padding-block: 6px;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.site-header nav a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Intro + dancer ---------- */
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 40px;
+    padding-block: 12px 56px;
+}
+
+.hero h1 {
+    max-width: 8em;
+    font-size: 72px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.hero p {
+    max-width: 30em;
+    margin-top: 20px;
+    font-size: 20px;
+}
+
+.hero .actions {
+    display: flex;
     flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+/* Everything on the stage is measured in --px: one pixel of the dancer's art. */
+.stage {
+    --px: 9px;
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 20px;
+    width: calc(56 * var(--px));
+}
+
+.stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.beam {
+    opacity: 0.3;
+    transition: opacity 0.35s steps(4);
+}
+
+.stage.playing .beam {
+    opacity: 1;
+}
+
+.dancer {
+    position: absolute;
+    top: calc(13 * var(--px));
+    left: calc(7 * var(--px));
+    width: calc(43 * var(--px));
+    height: calc(32 * var(--px));
+    background: url(../icon/character.png) 0 0 / calc(516 * var(--px)) 100% no-repeat;
+    image-rendering: pixelated;
+    animation: dance 1.2s steps(12) infinite paused;
+}
+
+.stage.playing .dancer {
+    animation-play-state: running;
+}
+
+@keyframes dance {
+    to { background-position-x: calc(-516 * var(--px)); }
+}
+
+.music-button {
+    min-width: 156px;
+    background: var(--scarlet);
+    color: #fff;
+}
+
+.music-button:hover {
+    background: #e3123a;
+    color: #fff;
+}
+
+.music-button:focus-visible {
+    outline-color: #fff;
+}
+
+/* ---------- Languages and tools ---------- */
+
+.skills {
+    --notch: 8px;
+    display: grid;
+    gap: 18px;
+    padding: 26px 30px;
+    background: var(--deep);
+    clip-path: var(--pixel-corners);
+}
+
+.skills div {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+}
+
+.skills h2 {
+    font-size: 16px;
+    line-height: 30px;
+}
+
+.skills ul {
     display: flex;
+    flex-wrap: wrap;
+    gap: 10px 26px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.skills li {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    line-height: 30px;
+}
+
+.skills img {
+    width: 26px;
+    height: 26px;
+}
+
+/* These two logos are black, so flip them to read on the dark panel. */
+.skills img.dark-logo {
+    filter: invert(1) brightness(1.2);
+}
+
+/* ---------- Project sections ---------- */
+
+.projects {
+    padding-top: 72px;
+    scroll-margin-top: 0;
+}
+
+.projects > h2 {
+    margin-bottom: 24px;
+    font-size: 40px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card {
+    --notch: 8px;
+    display: flex;
+    flex-direction: column;
+    background: var(--deep);
+    clip-path: var(--pixel-corners);
+}
+
+.card .preview {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    object-fit: cover;
+}
+
+.card .preview.from-top {
+    object-position: top;
+}
+
+.card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     gap: 10px;
-    align-items: center;
+    padding: 22px 24px 24px;
 }
 
-.hoverable {
+.card h3 {
+    font-size: 24px;
+    letter-spacing: -0.03em;
+}
+
+.card p {
+    font-size: 16px;
+}
+
+.card .made-with {
+    color: #9fb4c7;
+    font-size: 15px;
+}
+
+.card-links {
     display: flex;
-    align-items: center;
-    gap: 5px;
-    background: #f0f0f0;
-    border-radius: 30px;
-    padding: 10px 15px 10px 15px;
-    cursor: default;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+    margin-top: auto;
+    padding-top: 8px;
+    font-weight: 700;
 }
 
-.hoverable img {
-    width: 28px;
-    height: 28px;
+/* The first game gets the full row. */
+.card.feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    margin-bottom: 22px;
 }
 
-.hoverable span {
+.card.feature .preview {
+    height: 100%;
+    min-height: 340px;
+    aspect-ratio: auto;
+}
+
+.card.feature .card-body {
+    justify-content: center;
+    padding: 36px 40px;
+}
+
+.card.feature h3 {
+    font-size: 32px;
+}
+
+.card.feature p {
     font-size: 17px;
-    font-weight: 500;
 }
 
-.hoverable:hover {
-    transform: scale(1.05);
-    background: #e0e0e0;
+.card.feature .card-links {
+    margin-top: 0;
+    padding-top: 10px;
 }
 
-.break{
-    flex-basis: 100%;
-    height: 0;
-}
+/* ---------- 3D models ---------- */
 
-.project-list {
+.showcase {
+    --notch: 8px;
     position: relative;
     display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    min-height: 420px;
+    background: #14123a url(../ProjectImg/Blender/Background.jpg) center 42% / cover;
+    clip-path: var(--pixel-corners);
+}
+
+.showcase-text {
+    --notch: 6px;
+    align-self: center;
+    flex: 0 1 370px;
+    margin-left: 40px;
+    padding: 28px 30px 30px;
+    background: var(--deep);
+    clip-path: var(--pixel-corners);
+}
+
+.showcase-text .button {
     margin-top: 20px;
 }
 
-.project-card {
-    display: block;
-    text-decoration: none;
-    background-color: #212a33;
-    border-radius: 12px;
-    width: 400px;
-    height: 100%;
-    overflow: hidden;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    cursor: pointer;
-}
-
-.project-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-}
-
-.project-card .preview {
+.showcase-image {
+    --notch: 6px;
+    flex: 0 1 580px;
+    align-self: center;
     width: 100%;
-    height: 200px;
+    min-width: 0;
+    height: auto;
+    margin: 36px 40px 36px 0;
+    aspect-ratio: 16 / 9;
+    clip-path: var(--pixel-corners);
     object-fit: cover;
-    display: block;
-    background-color: #384959;
 }
 
-.project-card .card-body {
-    padding: 16px 20px 20px 20px;
+/* ---------- Footer ---------- */
+
+.site-footer {
+    margin-top: 80px;
+    padding-block: 30px 40px;
+    background: var(--deep);
 }
 
-.project-card h3 {
-    color: #bdddfc;
-    font-size: 20px;
-    margin: 0 0 12px 0;
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1080px) {
+    .hero h1 { font-size: 56px; }
+    .stage { --px: 7px; }
 }
 
-.project-card p {
-    color: #8fa3b3;
-    font-size: 14px;
-    line-height: 1.5;
-    margin: 0 0 18px 0;
-}
-
-.tag-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.tag {
-    border: 1px solid #bdddfc;
-    color: #bdddfc;
-    font-size: 11px;
-    font-weight: 500;
-    padding: 4px 12px;
-    border-radius: 20px;
-    transition: background 0.2s ease, color 0.2s ease;
-}
-
-.project-card:hover .tag {
-    background: #bdddfc;
-    color: #212a33;
-}
-
-.character-gif {
-    height: 400px;
-    position: absolute;
-    top: 200px;
-    left: 875px;
-    pointer-events: none;
-    user-select: none;  
-}
-
-.circle {
-    display: flex;
-    background-color: #ffffff;
-    position: fixed;
-    bottom: 20px;       
-    right: 20px;             
-    height: 70px;
-    width: 70px;
-    border-radius: 50%;       
-}
-
-.circle:hover{
-    background-color: #ffffffbd;
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-}
-
-@media (max-width: 768px) {
-    .body2 {
-        position: static;
-        padding: 20px;
-        left: 0;
-        top: 0;
+@media (max-width: 860px) {
+    .hero h1 { font-size: 64px; }
+    .hero {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+        gap: 28px;
     }
-
-    .body2 p {
-        font-size: 18px;
+    .stage {
+        --px: 6px;
+        justify-self: center;
     }
-
-    .hoverable span {
-        font-size: 14px;
-    }
-
-    .hoverable img {
-        width: 20px;
-        height: 20px;
-    }
-
-    .project-card {
-        width: 100%;
+    .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card.feature { grid-template-columns: minmax(0, 1fr); }
+    .card.feature .preview {
         height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 9;
     }
+    .card.feature .card-body { padding: 26px 28px 28px; }
+    .card.feature h3 { font-size: 24px; }
 
-    .character-gif {
-        display: none;
+    .showcase {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        min-height: 0;
     }
+    .showcase-image {
+        order: -1;
+        flex: none;
+        align-self: stretch;
+        width: auto;
+        margin: 20px;
+    }
+    .showcase-text {
+        flex: none;
+        align-self: stretch;
+        margin: 0;
+        padding: 24px;
+        clip-path: none;
+    }
+}
 
-    .circle {
-        height: 50px;
-        width: 50px;
-    }
+@media (max-width: 600px) {
+    .hero h1 { font-size: 48px; }
+    .hero p { font-size: 18px; }
+    .hero .actions { width: 100%; gap: 10px; }
+    .hero .actions .button { flex: 1 1 auto; padding-inline: 12px; }
+    .site-name { font-size: 16px; }
+    .site-header { gap: 12px; }
+    .site-header nav { gap: 16px; font-size: 16px; }
+    .stage { --px: 6px; }
+    .skills { padding: 24px 20px; gap: 24px; }
+    .skills div { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+    .skills ul { gap: 6px 20px; }
+    .projects { padding-top: 56px; }
+    .projects > h2 { font-size: 32px; }
+    .card-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 380px) {
+    .stage { --px: 5px; }
+    .hero h1 { font-size: 40px; }
+    .site-header nav { gap: 12px; font-size: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .beam { transition: none; }
+    .stage.playing .dancer { animation-play-state: paused; }
 }
