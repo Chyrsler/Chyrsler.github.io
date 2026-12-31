@@ -2,7 +2,7 @@ const projects = [
 {
     title: "Birthday Gift!",
     desc: "It's a birthday present!",
-    longInfo: "Birthday present for my gf! She's the best and i've decided i wanted to do something special for her birthday. Spent so much time relearning everything, spent months prior to her birthday so i could surprise her! Click the youtube button to see the process on how i built it! :D",
+    longInfo: "Birthday present for my friend! Click the youtube button to see how i made it :D",
     img: "ProjectImg/Blender/Birthday.png",
     model: "BModels/Cecil1.glb",
     youtubeUrl: "https://youtu.be/Ma1QK68O-EI"
